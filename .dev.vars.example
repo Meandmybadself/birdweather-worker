@@ -1,0 +1,6 @@
+# Copy to `.dev.vars` for local development (`wrangler dev`).
+# In production, set this as a secret instead:
+#   wrangler secret put BIRDWEATHER_STATION_TOKEN
+#
+# This single token is what scopes the proxy to ONE station.
+BIRDWEATHER_STATION_TOKEN=your-station-token-here

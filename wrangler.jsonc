@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "birdweather-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Custom domain. `benwaldencab.in` must be a zone on the same Cloudflare
+  // account; on `wrangler deploy` this creates the proxied DNS record and routes
+  // the hostname to this Worker. The proxy is then reachable at
+  // https://birdweather.benwaldencab.in
+  "routes": [
+    { "pattern": "birdweather.benwaldencab.in", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  },
+
+  // ---------------------------------------------------------------------------
+  // Public, non-secret configuration.
+  //
+  // BIRDWEATHER_STATION_TOKEN is intentionally NOT here — it is a secret that
+  // selects the one station this proxy exposes. Set it with:
+  //
+  //   wrangler secret put BIRDWEATHER_STATION_TOKEN
+  //
+  // (or, for local dev, in a .dev.vars file — see README.)
+  // ---------------------------------------------------------------------------
+  "vars": {
+    "UPSTREAM_BASE": "https://app.birdweather.com/api/v1",
+
+    // Comma-separated list of origins allowed via CORS. Use "*" to allow all.
+    "CORS_ALLOW_ORIGIN": "*",
+
+    // Default edge-cache TTL (seconds) for any endpoint without a specific TTL.
+    "CACHE_TTL_DEFAULT": "300",
+
+    // Per-endpoint cache TTLs (seconds). Slower-changing data caches longer.
+    "CACHE_TTL_STATS": "300",
+    "CACHE_TTL_SPECIES": "600",
+    "CACHE_TTL_DETECTIONS": "60",
+    "CACHE_TTL_SOUNDSCAPES": "300"
+  }
+}
