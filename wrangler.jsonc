@@ -30,7 +30,7 @@
     "UPSTREAM_BASE": "https://app.birdweather.com/api/v1",
 
     // Comma-separated list of origins allowed via CORS. Use "*" to allow all.
-    "CORS_ALLOW_ORIGIN": "*",
+    "CORS_ALLOW_ORIGIN": "https://benwaldencab.in",
 
     // Default edge-cache TTL (seconds) for any endpoint without a specific TTL.
     "CACHE_TTL_DEFAULT": "300",
